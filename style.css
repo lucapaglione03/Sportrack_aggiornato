@@ -554,3 +554,54 @@ input:not([type="checkbox"]):not([type="file"]), select, textarea,
 .voice-feedback-option label { cursor: pointer; }
 /* Rimuove l'opacità eccessiva che ostacola la lettura dei controlli disattivati. */
 button:disabled, input:disabled, select:disabled { opacity: .8; }
+
+
+/* ================================================================
+   ACCESSIBILITA - REVISIONE 2, DOPO REPORT WEB DEVELOPER MAUVE++
+   Interventi mirati: menu, icone attività, pulsanti e campi segnalati.
+   ================================================================ */
+/* Palette dei testi ancora evidenziati dal test di contrasto: contrasto
+   rafforzato anche nei menu non attivi e sullo sfondo del profilo. */
+.sidebar { background-color: #102640; }
+.sidebar .menu-label, .sidebar .side-note { color: #e4edf7; }
+.sidebar .menu-link { color: #edf4fc; }
+.sidebar .menu-link:hover, .sidebar .menu-link.active {
+  color: #ffffff;
+  background-color: #254768;
+}
+.sidebar .profile { background-color: #294d70; }
+.sidebar .profile strong, .sidebar .profile small { color: #ffffff; }
+/* Superfici più scure per testi e icone chiari nei pulsanti colorati.
+   Le classi sono condivise dalle tre pagine. */
+.button-primary, .activity-circle.blue-bg { background-color: #164b78; color: #ffffff; }
+.button-purple, .activity-circle.purple-bg { background-color: #49318e; color: #ffffff; }
+.button-green, .activity-circle.green-bg { background-color: #075e49; color: #ffffff; }
+.logo-icon { background-color: #07626c; color: #ffffff; }
+/* La leggibilità di hero, asse del grafico e cartellini sulla mappa
+   viene rafforzata senza nascondere le informazioni. */
+.hero .overline, .hero p { color: #ffffff; }
+.bar-day span, .map-label, .map-label.top-label, .map-label.bottom-label {
+  color: #244b40;
+}
+.bar-day span { color: #263d57; }
+/* Contrasto del bordo a riposo e del contorno attivo di campi form. */
+#area, #weight, #reps, #goal {
+  border: 2px solid #576d86;
+  color: #132d49;
+  background: #ffffff;
+}
+/* Visibilità del focus indipendente da focus-visible, per evitare che
+   una regola più generica copra il feedback nei campi di modulo. */
+#area:focus, #weight:focus, #reps:focus, #goal:focus {
+  outline: 4px solid #064b89 !important;
+  outline-offset: 3px !important;
+  border-color: #064b89 !important;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 6px #064b89;
+}
+/* Controlli operabili soltanto da tastiera: focus evidente, senza
+   alterare la posizione o la dimensione degli elementi. */
+.sidebar a:focus-visible, .activity:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #164b78;
+}
